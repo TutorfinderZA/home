@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEOS | Reimagining Business Cover</title>
+
+<style>
+:root{
+  --primary:#7c3aed;
+  --dark:#0f172a;
+  --light:#ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+body{background:#fafafa;color:#111;}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{color:var(--primary);font-weight:bold;font-size:1.5rem;}
+
+.menu{
+  display:flex;
+  gap:20px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#333;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:1.5rem;
+  cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .menu{
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    flex-direction:column;
+    background:white;
+    display:none;
+    padding:20px;
+  }
+  .menu.active{display:flex;}
+  .menu-toggle{display:block;}
+}
+
+/* HERO SLIDER */
+.hero{
+  height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  transition:opacity 0.8s;
+  opacity:0;
+  padding:20px;
+}
+
+.slide.active{opacity:1;}
+
+.slide:nth-child(1){background:linear-gradient(135deg,#7c3aed,#4c1d95);}
+.slide:nth-child(2){background:linear-gradient(135deg,#059669,#065f46);}
+.slide:nth-child(3){background:linear-gradient(135deg,#dc2626,#7f1d1d);}
+.slide:nth-child(4){background:linear-gradient(135deg,#2563eb,#1e3a8a);}
+
+.hero h1{font-size:2.2rem;margin-bottom:10px;}
+.hero p{max-width:500px;}
+
+.btn{
+  margin-top:20px;
+  padding:10px 20px;
+  background:white;
+  color:var(--primary);
+  border-radius:20px;
+  text-decoration:none;
+}
+
+/* SECTION */
+.section{
+  padding:60px 8%;
+}
+
+.section h2{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card h3{margin-bottom:10px;}
+.card ul{list-style:none;}
+.card li{margin:6px 0;font-size:0.9rem;}
+
+.price{color:var(--primary);font-size:1.3rem;margin:10px 0;}
+
+.btn-primary{
+  display:block;
+  text-align:center;
+  margin-top:10px;
+  padding:10px;
+  background:var(--primary);
+  color:white;
+  border-radius:20px;
+  text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">TEOS</div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <div class="menu" id="menu">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#packages">Packages</a>
+    <a href="#quote">Get Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="slide active">
+    <h1>Cover for Hustlers</h1>
+    <p>Protect your tools, income and daily hustle.</p>
+  </div>
+
+  <div class="slide">
+    <h1>Food Vendor Protection</h1>
+    <p>Keep your business running no matter what.</p>
+  </div>
+
+  <div class="slide">
+    <h1>Taxi & E-Hailing Cover</h1>
+    <p>Drive with confidence and protection.</p>
+  </div>
+
+  <div class="slide">
+    <h1>Rental Property Protection</h1>
+    <p>Secure your income and property.</p>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <h2>About TEOS</h2>
+  <p style="text-align:center;max-width:700px;margin:auto;">
+    TEOS exists to reimagine insurance for the township economy.
+    We serve hustlers, small businesses, taxi drivers, and landlords
+    who keep local economies alive. Our mission is to protect income,
+    support growth, and create stability in everyday business.
+  </p>
+</section>
+
+<!-- BENEFITS -->
+<section class="section" id="benefits">
+  <h2>Our Covers & Benefits</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Income Protection</h3>
+      <p>Stay covered when business is disrupted.</p>
+    </div>
+
+    <div class="card">
+      <h3>Equipment Cover</h3>
+      <p>Tools, stock and assets protected.</p>
+    </div>
+
+    <div class="card">
+      <h3>POS Payments</h3>
+      <p>Accept payments anywhere easily.</p>
+    </div>
+
+    <div class="card">
+      <h3>Emergency Support</h3>
+      <p>Repairs, towing, and technical help.</p>
+    </div>
+
+    <div class="card">
+      <h3>Legal Services</h3>
+      <p>Support for disputes and incidents.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section" id="packages">
+<h2>Packages</h2>
+
+<div class="grid">
+
+<!-- HUSTLER -->
+<div class="card">
+<h3>Hustler</h3>
+<p class="price">R149</p>
+<ul>
+<li>Tools cover</li>
+<li>POS system</li>
+<li>Repairs & maintenance</li>
+<li>Bulk purchasing access</li>
+</ul>
+<a class="btn-primary" onclick="contact('Hustler')">Get Cover</a>
+</div>
+
+<div class="card">
+<h3>Hustler Plus</h3>
+<p class="price">R249</p>
+<ul>
+<li>Everything in Hustler</li>
+<li>Petrol allowance</li>
+<li>Legal services</li>
+<li>Employee cover</li>
+</ul>
+<a class="btn-primary" onclick="contact('Hustler Plus')">Get Cover</a>
+</div>
+
+<!-- FOOD -->
+<div class="card">
+<h3>Vendor</h3>
+<p class="price">R199</p>
+<ul>
+<li>Stock cover</li>
+<li>POS system</li>
+<li>Repairs & maintenance</li>
+<li>Bulk purchasing</li>
+</ul>
+<a class="btn-primary" onclick="contact('Vendor')">Get Cover</a>
+</div>
+
+<div class="card">
+<h3>Vendor Plus</h3>
+<p class="price">R299</p>
+<ul>
+<li>Everything in Vendor</li>
+<li>Petrol allowance</li>
+<li>Legal support</li>
+<li>Employee cover</li>
+</ul>
+<a class="btn-primary" onclick="contact('Vendor Plus')">Get Cover</a>
+</div>
+
+<!-- TAXI -->
+<div class="card">
+<h3>Taxi</h3>
+<p class="price">R499</p>
+<ul>
+<li>Accident cover</li>
+<li>POS system</li>
+<li>Impound support</li>
+</ul>
+<a class="btn-primary" onclick="contact('Taxi')">Get Cover</a>
+</div>
+
+<div class="card">
+<h3>Taxi Plus</h3>
+<p class="price">R699</p>
+<ul>
+<li>Everything in Taxi</li>
+<li>Towing</li>
+<li>Petrol allowance</li>
+<li>Legal services</li>
+</ul>
+<a class="btn-primary" onclick="contact('Taxi Plus')">Get Cover</a>
+</div>
+
+<!-- RENTAL -->
+<div class="card">
+<h3>Rental</h3>
+<p class="price">R299</p>
+<ul>
+<li>Building cover</li>
+<li>Income protection</li>
+</ul>
+<a class="btn-primary" onclick="contact('Rental')">Get Cover</a>
+</div>
+
+<div class="card">
+<h3>Rental Plus</h3>
+<p class="price">R499</p>
+<ul>
+<li>Everything in Rental</li>
+<li>Legal support</li>
+<li>Extended income cover</li>
+</ul>
+<a class="btn-primary" onclick="contact('Rental Plus')">Get Cover</a>
+</div>
+
+</div>
+</section>
+
+<!-- QUOTE -->
+<section class="section" id="quote">
+<h2>Get a Quote</h2>
+<p style="text-align:center;">Click below to request a custom quote.</p>
+<div style="text-align:center;margin-top:20px;">
+<a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="btn-primary">
+Request Quote
+</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 TEOS</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+
+function contact(packageName){
+  let phone = "27XXXXXXXXX";
+  let msg = `Hi, I'm interested in the ${packageName} package. Please assist.`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+}
+
+/* HERO SLIDER */
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+setInterval(()=>{
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+},4000);
+</script>
+
+</body>
+</html>

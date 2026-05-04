@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TutorFinder | Find Tutors Across South Africa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+:root{
+  --primary:#facc15;       /* Soft Yellow */
+  --secondary:#fef9c3;     /* Pale Yellow */
+  --dark:#1f2933;          /* Soft Charcoal */
+  --muted:#6b7280;         /* Warm Grey */
+  --bg:#fffdf5;            /* Warm off-white */
+  --card:#ffffff;
+  --border:#e5e7eb;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+a{text-decoration:none}
+
+/* NAV */
+nav{
+  background:linear-gradient(135deg,#fde047,#facc15);
+  padding:1rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 8px 30px rgba(0,0,0,.08)
+}
+nav strong{color:#1f2933;font-size:1.2rem}
+nav ul{list-style:none;display:flex;gap:1rem;margin:0;padding:0;align-items:center}
+nav a{color:#1f2933;font-weight:700}
+
+.nav-cta{
+  background:rgba(255,255,255,.7);
+  padding:.55rem 1rem;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.06);
+}
+
+/* HERO */
+.hero{
+  height:340px;
+  background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+    url('images/header.webp') center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  text-align:center;
+  padding:0 1rem;
+}
+.hero h1{font-size:2.35rem;max-width:980px;line-height:1.15}
+
+/* SECTIONS */
+section{padding:3rem 2rem}
+h2{margin:0 0 1.2rem}
+
+/* FILTERS */
+.filters{
+  background:var(--card);
+  padding:1.5rem;
+  border-radius:18px;
+  box-shadow:0 8px 20px rgba(0,0,0,.05);
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;
+  margin-bottom:2.5rem;
+  border:1px solid rgba(0,0,0,.04);
+}
+.filters input,.filters select{
+  padding:.7rem .75rem;
+  border-radius:10px;
+  border:1px solid var(--border);
+  outline:none;
+  background:#fff;
+}
+.filters input:focus,.filters select:focus{
+  border-color:rgba(250,204,21,.9);
+  box-shadow:0 0 0 4px rgba(250,204,21,.25);
+}
+.filters button{
+  background:linear-gradient(135deg,#fde047,#facc15);
+  color:#1f2933;
+  border:none;
+  border-radius:12px;
+  padding:.8rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.filters button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 22px rgba(0,0,0,.08);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.5rem;
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 24px rgba(0,0,0,.06);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  border:1px solid rgba(0,0,0,.04);
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+
+/* ✅ SOFT HOVER ANIMATIONS */
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 40px rgba(0,0,0,.10);
+}
+.card:hover .profile-img img{
+  transform:scale(1.04);
+}
+
+/* BADGES ROW */
+.badges{
+  position:absolute;
+  top:12px;
+  left:12px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  z-index:10;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:.35rem .6rem;
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:900;
+  border:1px solid rgba(0,0,0,.06);
+  background:rgba(255,255,255,.85);
+  color:#111827;
+}
+
+.badge.featured{
+  background:rgba(250,204,21,.95);
+  color:#1f2933;
+}
+
+.badge.verified{
+  background:rgba(147,197,253,.85);
+  color:#0b3b76;
+}
+
+.badge.student{
+  background:rgba(167,243,208,.85);
+  color:#064e3b;
+}
+
+.badge.graduate{
+  background:rgba(216,180,254,.85);
+  color:#4c1d95;
+}
+
+/* PROFILE IMAGE */
+.profile-img{
+  height:180px;
+  background:#f3f4f6;
+}
+.profile-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .22s ease;
+}
+
+/* CARD BODY */
+.card-body{
+  padding:1rem 1rem 1.1rem;
+  display:flex;
+  flex-direction:column;
+  gap:.45rem;
+}
+.name-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:.75rem;
+}
+.card-body strong{
+  font-size:1.02rem;
+  line-height:1.2;
+}
+.rate{
+  font-weight:900;
+  background:var(--secondary);
+  border:1px solid rgba(250,204,21,.55);
+  color:#1f2933;
+  padding:.25rem .55rem;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.details{font-size:.9rem;color:var(--muted);margin:0}
+
+/* ✅ SUBJECT ICONS */
+.subjects{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:.15rem;
+}
+.subject-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:.32rem .55rem;
+  border-radius:999px;
+  background:#fff7d6;
+  border:1px solid rgba(250,204,21,.45);
+  font-size:.82rem;
+  color:#1f2933;
+  font-weight:700;
+}
+
+/* CONTACT BUTTON */
+.whatsapp{
+  margin-top:auto;
+  background:linear-gradient(135deg,#86efac,#4ade80);
+  color:#064e3b;
+  padding:.72rem;
+  border-radius:14px;
+  text-align:center;
+  font-weight:900;
+  border:1px solid rgba(6,78,59,.10);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.whatsapp:hover{
+  transform:translateY(-1px);
+  box-shadow:0 12px 22px rgba(0,0,0,.10);
+}
+
+/* PAGINATION */
+.pagination{
+  display:flex;
+  justify-content:center;
+  gap:.5rem;
+  margin-top:2rem;
+  flex-wrap:wrap;
+}
+.pagination button{
+  padding:.55rem .85rem;
+  border:none;
+  border-radius:10px;
+  background:#efeef1;
+  cursor:pointer;
+  font-weight:800;
+}
+.pagination button.active{
+  background:var(--primary);
+  color:#1f2933;
+}
+
+/* FOOTER */
+footer{
+  background:#1f2933;
+  color:#fff;
+  text-align:center;
+  padding:2rem;
+  margin-top:3rem;
+}
+
+/* AUTOCOMPLETE */
+.autocomplete-wrap{position:relative}
+.autocomplete-box{
+  position:absolute;
+  top:calc(100% + 8px);
+  left:0;
+  right:0;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  max-height:240px;
+  overflow:auto;
+  display:none;
+  z-index:500;
+  border:1px solid rgba(0,0,0,.06);
+}
+.autocomplete-box div{
+  padding:.7rem .85rem;
+  cursor:pointer;
+  border-bottom:1px solid #f1f5f9;
+  font-weight:700;
+  color:#111827;
+}
+.autocomplete-box div:hover{
+  background:#fff7d6;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  section{padding:2.2rem 1rem}
+  nav{padding:1rem 1rem}
+  .hero h1{font-size:1.7rem}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <strong>TutorFinder</strong>
+  <ul>
+    <li><a href="#all">Find Tutors</a></li>
+    <li>
+      <a class="nav-cta"
+         href="https://wa.me/27812797778?text=Hello%20TutorFinder%20I%20want%20to%20register%20as%20a%20tutor"
+         target="_blank" rel="noopener">
+        Become a Tutor
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1>Find Friendly Tutors for Primary, High School & University Students Across South Africa</h1>
+</div>
+
+<section id="all">
+
+  <div class="filters">
+    <div class="autocomplete-wrap">
+      <input type="text" id="townshipFilter" placeholder="Search township, city or area..." autocomplete="off" />
+      <div class="autocomplete-box" id="autoBox"></div>
+    </div>
+
+    <select id="provinceFilter">
+      <option value="">All Provinces</option>
+      <option>Gauteng</option>
+      <option>Western Cape</option>
+      <option>KwaZulu-Natal</option>
+      <option>Eastern Cape</option>
+      <option>Limpopo</option>
+      <option>Mpumalanga</option>
+      <option>North West</option>
+      <option>Free State</option>
+      <option>Northern Cape</option>
+    </select>
+
+    <select id="subjectFilter">
+      <option value="">All Subjects</option>
+      <!-- Common SA subjects (can be extended anytime) -->
+      <option>Mathematics</option>
+      <option>Mathematical Literacy</option>
+      <option>Physical Sciences</option>
+      <option>Life Sciences</option>
+      <option>Geography</option>
+      <option>History</option>
+      <option>Accounting</option>
+      <option>Business Studies</option>
+      <option>Economics</option>
+      <option>English Home Language</option>
+      <option>English First Additional Language</option>
+      <option>Afrikaans</option>
+      <option>IsiZulu</option>
+      <option>IsiXhosa</option>
+      <option>Xitsonga</option>
+      <option>Sepedi</option>
+      <option>Setswana</option>
+      <option>Tourism</option>
+      <option>Computer Applications Technology</option>
+      <option>Information Technology</option>
+      <option>Engineering Graphics & Design</option>
+      <option>Agricultural Sciences</option>
+      <option>Consumer Studies</option>
+      <option>Hospitality Studies</option>
+      <option>Natural Sciences</option>
+      <option>Social Sciences</option>
+    </select>
+
+    <select id="universityFilter">
+      <option value="">All Universities & Colleges</option>
+
+      <!-- Universities -->
+      <option>University of Cape Town (UCT)</option>
+      <option>University of the Witwatersrand (Wits)</option>
+      <option>University of Pretoria (UP)</option>
+      <option>Stellenbosch University</option>
+      <option>University of Johannesburg (UJ)</option>
+      <option>University of KwaZulu-Natal (UKZN)</option>
+      <option>University of the Western Cape (UWC)</option>
+      <option>North-West University (NWU)</option>
+      <option>University of Limpopo (UL)</option>
+      <option>University of Venda (UNIVEN)</option>
+      <option>University of Fort Hare (UFH)</option>
+      <option>University of the Free State (UFS)</option>
+      <option>Rhodes University</option>
+      <option>Nelson Mandela University (NMU)</option>
+      <option>Sol Plaatje University</option>
+      <option>University of Mpumalanga</option>
+      <option>Sefako Makgatho Health Sciences University</option>
+      <option>University of Zululand (UniZulu)</option>
+
+      <!-- Universities of Technology -->
+      <option>Tshwane University of Technology (TUT)</option>
+      <option>Durban University of Technology (DUT)</option>
+      <option>Cape Peninsula University of Technology (CPUT)</option>
+      <option>Central University of Technology (CUT)</option>
+      <option>Vaal University of Technology (VUT)</option>
+      <option>Mangosuthu University of Technology (MUT)</option>
+
+      <!-- TVET Colleges (sample set; add more anytime) -->
+      <option>False Bay TVET College</option>
+      <option>College of Cape Town</option>
+      <option>Northlink College</option>
+      <option>Boland College</option>
+      <option>Orbit TVET College</option>
+      <option>Tshwane South TVET College</option>
+      <option>Ekurhuleni West TVET College</option>
+      <option>Central Johannesburg TVET College</option>
+      <option>South West Gauteng TVET College</option>
+      <option>Letaba TVET College</option>
+      <option>Capricorn TVET College</option>
+      <option>Vhembe TVET College</option>
+      <option>Coastal TVET College</option>
+      <option>Umgungundlovu TVET College</option>
+      <option>Majuba TVET College</option>
+      <option>King Hintsa TVET College</option>
+      <option>Buffalo City TVET College</option>
+      <option>Eastcape Midlands TVET College</option>
+      <option>Port Elizabeth TVET College</option>
+      <option>Flavius Mareka TVET College</option>
+      <option>Maluti TVET College</option>
+      <option>Goldfields TVET College</option>
+    </select>
+
+    <button onclick="applyFilters()">Apply Filters</button>
+  </div>
+
+  <h2>⭐ Featured Tutors</h2>
+  <div id="featured" class="grid"></div>
+
+  <h2>All Tutors</h2>
+  <div id="listings" class="grid"></div>
+  <div id="pagination" class="pagination"></div>
+
+</section>
+
+<footer>© 2026 TutorFinder</footer>
+
+<script>
+'use strict';
+
+const PER_PAGE = 9;
+let currentPage = 1;
+let filteredData = [];
+
+/* ✅ Bigger township/area search list (expand anytime) */
+const townshipList = [
+  // Gauteng
+  "Soweto","Tembisa","Mamelodi","Soshanguve","Alexandra","Katlehong","Vosloorus","KwaThema","Daveyton",
+  "Diepsloot","Orange Farm","Sebokeng","Evaton","Sharpeville","Tsakane","Duduza","Etwatwa","Reiger Park",
+  "Ivory Park","Midrand","Pretoria CBD","Centurion","Hammanskraal","Atteridgeville","Laudium","Lotus Gardens",
+  // Western Cape
+  "Khayelitsha","Mitchells Plain","Gugulethu","Nyanga","Langa","Delft","Philippi","Bonteheuwel",
+  "Bishop Lavis","Elsies River","Manenberg","Athlone","Hanover Park","Strandfontein","Mfuleni","Blue Downs",
+  "Kraaifontein","Bellville South","Atlantis","Paarl East","Wellington","Worcester","George","Mossel Bay",
+  // KwaZulu-Natal
+  "Umlazi","KwaMashu","Inanda","Ntuzuma","Chatsworth","Phoenix","Isipingo","Lamontville","Chesterville",
+  "Folweni","KwaDabeka","Umgababa","Hammarsdale","Mpumalanga (KZN)","Newcastle","Madadeni","Osizweni",
+  // Eastern Cape
+  "Mdantsane","Zwide","New Brighton","Motherwell","KwaZakhele","Kwanobuhle","Lingelethu West",
+  "Makhanda","Alice","Butterworth","Dutywa","Ngcobo","Tsolo","Mount Frere","Mthatha","Libode",
+  // Limpopo
+  "Seshego","Mankweng","Lebowakgomo","Modimolle","Thohoyandou","Giyani","Malamulele","Tzaneen",
+  "Burgersfort","Jane Furse","Groblersdal","Polokwane CBD",
+  // Mpumalanga
+  "Emalahleni","Middelburg","Standerton","Ermelo","Secunda","Bushbuckridge","Hazyview","Komatipoort",
+  "Nelspruit","KaNyamazane","Kabokweni","Matsulu",
+  // Free State
+  "Botshabelo","Thaba Nchu","Phuthaditjhaba","QwaQwa","Welkom","Virginia","Odendaalsrus","Kroonstad",
+  "Bethlehem","Harrismith","Sasolburg","Parys",
+  // North West
+  "Mahikeng","Mmabatho","Rustenburg","Brits","Zeerust","Vryburg","Taung","Lichtenburg","Klerksdorp",
+  // Northern Cape
+  "Galeshewe","Kimberley","Upington","De Aar","Springbok","Postmasburg","Kuruman","Colesberg"
+];
+
+/* ✅ Subject icons map (add more whenever you want) */
+const subjectIcons = {
+  "Mathematics":"➗",
+  "Mathematical Literacy":"🧮",
+  "Physical Sciences":"⚛️",
+  "Life Sciences":"🧬",
+  "Natural Sciences":"🔬",
+  "Geography":"🗺️",
+  "History":"🏛️",
+  "Accounting":"📒",
+  "Business Studies":"💼",
+  "Economics":"📈",
+  "English Home Language":"📖",
+  "English First Additional Language":"📝",
+  "Afrikaans":"🗣️",
+  "IsiZulu":"🗣️",
+  "IsiXhosa":"🗣️",
+  "Xitsonga":"🗣️",
+  "Sepedi":"🗣️",
+  "Setswana":"🗣️",
+  "Tourism":"🧳",
+  "Computer Applications Technology":"💻",
+  "Information Technology":"🧠",
+  "Engineering Graphics & Design":"📐",
+  "Agricultural Sciences":"🌱",
+  "Consumer Studies":"🧵",
+  "Hospitality Studies":"🍽️",
+  "Social Sciences":"👥"
+};
+
+/* Tutor profiles (sample data; expand as you onboard tutors) */
+const tutorData = [
+  {
+    id:1,
+    name:"Siphelele Mbanguta",
+    township:"Pretoria North",
+    province:"Gauteng",
+    subjects:["Mathematics","Physical Sciences"],
+    course: "BSc Mathematics",
+    university:"Sefako Makgatho Health Sciences University",
+    rate:250,
+    featured:true,
+    verified:true,
+    badge:"Graduate",
+    image:"images/profiles/id1a.jpg",
+    whatsapp:"https://wa.me/27821234567"
+  },
+  {
+    id:2,
+    name:"Ayanda Ndlovu",
+    township:"Umlazi",
+    province:"KwaZulu-Natal",
+    subjects:["Accounting","Business Studies","Economics"],
+    course:"BCom Accounting",
+    university:"University of KwaZulu-Natal (UKZN)",
+    rate:150,
+    featured:false,
+    verified:true,
+    badge:"Student",
+    image:"images/profiles/id3.jpg",
+    whatsapp:"https://wa.me/27829876543"
+  },
+  {
+    id:3,
+    name:"Liam Jacobs",
+    township:"Centurion",
+    province:"Gauteng",
+    subjects:["Mathematics","Life Sciences","English Home Language"],
+    course:"BEd Senior Phase",
+    university:"University of Pretoria (UP)",
+    rate:250,
+    featured:true,
+    verified:false,
+    badge:"Graduate",
+    image:"images/profiles/id5.jpg",
+    whatsapp:"https://wa.me/27825550101"
+  },
+  {
+    id:4,
+    name:"Noluthando Maseko",
+    township:"Mamelodi",
+    province:"Gauteng",
+    subjects:["English First Additional Language","History","Geography"],
+    course:"BA Education",
+    university:"University of Pretoria (UP)",
+    rate:200,
+    featured:false,
+    verified:true,
+    badge:"Student",
+    image:"images/profiles/id4.jpg",
+    whatsapp:"https://wa.me/27821234567"
+  },
+  {
+    id:5,
+    name:"Jaco van Rooyen",
+    township:"Midrand",
+    province:"Gauteng",
+    subjects:["Computer Applications Technology","Information Technology","Mathematics"],
+    course:"Diploma in IT",
+    university:"Durban University of Technology (DUT)",
+    rate:140,
+    featured:false,
+    verified:false,
+    badge:"Student",
+    image:"images/profiles/id7.jpg",
+    whatsapp:"https://wa.me/27829876543"
+  },
+  {
+    id:6,
+    name:"Daren Petersen",
+    township:"Boksburg",
+    province:"Gauteng",
+    subjects:["Mathematical Literacy","Consumer Studies","Hospitality Studies"],
+    course:"BEd FET",
+    university:"Cape Peninsula University of Technology (CPUT)",
+    rate:115,
+    featured:true,
+    verified:true,
+    badge:"Graduate",
+    image:"images/profiles/id8.jpg",
+    whatsapp:"https://wa.me/27825550101"
+  }
+];
+
+/* Elements */
+const townshipInput = document.getElementById('townshipFilter');
+const autoBox = document.getElementById('autoBox');
+
+/* ✅ Autocomplete */
+function showSuggestions(){
+  const val = townshipInput.value.trim().toLowerCase();
+  autoBox.innerHTML = '';
+  if(!val){ autoBox.style.display='none'; return; }
+
+  // combine township list + tutor townships for better results
+  const extra = tutorData.map(t => t.township);
+  const combined = [...new Set([...townshipList, ...extra])];
+
+  const matches = combined
+    .filter(t => t.toLowerCase().includes(val))
+    .slice(0, 12);
+
+  matches.forEach(name=>{
+    const div=document.createElement('div');
+    div.textContent=name;
+    div.onclick=()=>{
+      townshipInput.value=name;
+      autoBox.style.display='none';
+      applyFilters();
+    };
+    autoBox.appendChild(div);
+  });
+
+  autoBox.style.display = matches.length ? 'block' : 'none';
+}
+
+document.addEventListener('click', (e)=>{
+  if(!e.target.closest('.autocomplete-wrap')) autoBox.style.display='none';
+});
+
+townshipInput.addEventListener('input', ()=>{
+  showSuggestions();
+  applyFilters(); // live filtering while typing
+});
+
+/* Helpers */
+function iconForSubject(s){
+  return subjectIcons[s] || "📚";
+}
+
+function badgeClass(b){
+  const x = (b || "").toLowerCase();
+  if(x.includes("graduate")) return "graduate";
+  if(x.includes("student")) return "student";
+  return "";
+}
+
+/* ✅ Card builder with icons + badges */
+function createCard(t){
+  const card=document.createElement('div');
+  card.className='card';
+
+  const badges=document.createElement('div');
+  badges.className='badges';
+
+  if(t.featured){
+    const b=document.createElement('span');
+    b.className='badge featured';
+    b.textContent='⭐ Featured';
+    badges.appendChild(b);
+  }
+
+  if(t.verified){
+    const b=document.createElement('span');
+    b.className='badge verified';
+    b.textContent='✅ Verified';
+    badges.appendChild(b);
+  }
+
+  if(t.badge){
+    const b=document.createElement('span');
+    b.className='badge ' + badgeClass(t.badge);
+    b.textContent = (t.badge === "Graduate") ? "🎓 Graduate" : "🧑‍🎓 Student";
+    badges.appendChild(b);
+  }
+
+  card.appendChild(badges);
+
+  const img=document.createElement('div');
+  img.className='profile-img';
+  img.innerHTML=`<img src="${t.image}" alt="${t.name}">`;
+
+  const body=document.createElement('div');
+  body.className='card-body';
+
+  const subjectPills = (t.subjects || []).slice(0, 6).map(s => {
+    const icon = iconForSubject(s);
+    return `<span class="subject-pill">${icon} ${s}</span>`;
+  }).join('');
+
+  body.innerHTML=`
+    <div class="name-row">
+      <strong>${t.name}</strong>
+      <span class="rate">R${t.rate}/hr</span>
+    </div>
+    <p class="details">📍 ${t.township}, ${t.province}</p>
+    <p class="details">🎓 ${t.course}</p>
+    <p class="details">🏫 ${t.university}</p>
+    <div class="subjects">${subjectPills}</div>
+    <a class="whatsapp" href="${t.whatsapp}" target="_blank" rel="noopener">Contact Tutor</a>
+  `;
+
+  card.append(img,body);
+  return card;
+}
+
+function renderFeatured(){
+  const f=document.getElementById('featured');
+  f.innerHTML='';
+  tutorData
+    .filter(t=>t.featured)
+    .slice(0, 9)
+    .forEach(t=>f.appendChild(createCard(t)));
+}
+
+function renderListings(){
+  const l=document.getElementById('listings');
+  l.innerHTML='';
+  const start=(currentPage-1)*PER_PAGE;
+  filteredData.slice(start,start+PER_PAGE).forEach(t=>l.appendChild(createCard(t)));
+  renderPagination();
+}
+
+function renderPagination(){
+  const p=document.getElementById('pagination');
+  p.innerHTML='';
+  const pages=Math.ceil(filteredData.length/PER_PAGE) || 1;
+  for(let i=1;i<=pages;i++){
+    const b=document.createElement('button');
+    b.textContent=i;
+    if(i===currentPage) b.classList.add('active');
+    b.onclick=()=>{currentPage=i; renderListings()};
+    p.appendChild(b);
+  }
+}
+
+/* ✅ Filtering */
+function applyFilters(){
+  const town = townshipInput.value.trim().toLowerCase();
+  const prov = document.getElementById('provinceFilter').value;
+  const subj = document.getElementById('subjectFilter').value;
+  const uni  = document.getElementById('universityFilter').value;
+
+  filteredData = tutorData.filter(t =>
+    (!town || (t.township+' '+t.province+' '+t.name+' '+(t.subjects||[]).join(' ')+' '+t.university)
+      .toLowerCase().includes(town)) &&
+    (!prov || t.province === prov) &&
+    (!subj || (t.subjects||[]).includes(subj)) &&
+    (!uni  || t.university === uni)
+  );
+
+  // Keep featured first, then verified, then name
+  filteredData.sort((a,b)=>
+    (b.featured - a.featured) ||
+    (b.verified - a.verified) ||
+    a.name.localeCompare(b.name)
+  );
+
+  currentPage = 1;
+  renderListings();
+}
+
+/* Init */
+renderFeatured();
+filteredData = [...tutorData];
+applyFilters();
+</script>
+
+</body>
+</html>
